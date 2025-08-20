@@ -11,7 +11,6 @@ import io.adapty.FocusJournal.viewmodel.ProfileManager
 sealed class Screen(val route: String) {
     object Home : Screen("home")
     object History : Screen("history")
-    object Paywall : Screen("paywall")
 }
 
 @Composable
@@ -32,7 +31,7 @@ fun FocusJournalNavigation(
                     navController.navigate(Screen.History.route)
                 },
                 onShowPaywall = {
-                    navController.navigate(Screen.Paywall.route)
+                    // No longer used - dialog is shown in HomeScreen
                 }
             )
         }
@@ -46,16 +45,5 @@ fun FocusJournalNavigation(
             )
         }
 
-        composable(Screen.Paywall.route) {
-            PaywallScreen(
-                profileManager = profileManager,
-                onDismiss = {
-                    navController.popBackStack()
-                },
-                onPurchaseSuccess = {
-                    navController.popBackStack()
-                }
-            )
-        }
     }
 }

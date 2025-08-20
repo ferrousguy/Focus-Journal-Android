@@ -2,55 +2,33 @@ package io.adapty.FocusJournal.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.adapty.models.AdaptyProfile
 import io.adapty.FocusJournal.data.model.JournalEntry
 import io.adapty.FocusJournal.data.repository.JournalRepository
-import io.adapty.FocusJournal.utils.AppConstants
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
-import javax.inject.Inject
-import javax.inject.Singleton
-
-@Singleton
-class ProfileManager @Inject constructor(
+class ProfileManager(
     private val journalRepository: JournalRepository
 ) : ViewModel() {
 
-    private val _customerProfile = MutableStateFlow<AdaptyProfile?>(null)
-    val customerProfile: StateFlow<AdaptyProfile?> = _customerProfile.asStateFlow()
+    private val _isPremium = MutableStateFlow(false)
+    val isPremium: StateFlow<Boolean> = _isPremium.asStateFlow()
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
     val entries: Flow<List<JournalEntry>> = journalRepository.getAllEntries()
 
-    val isPremium: StateFlow<Boolean> = customerProfile.map { profile ->
-        profile?.accessLevels?.get(AppConstants.Adapty.ACCESS_LEVEL_ID)?.let { accessLevel ->
-            accessLevel.isActive || accessLevel.isInGracePeriod || accessLevel.isLifetime
-        } ?: false
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = false
-    )
-
     init {
         refreshProfile()
     }
 
     fun refreshProfile() {
-        viewModelScope.launch {
-            _isLoading.value = true
-            // TODO: Implement with correct Adapty API
-            // For now, assume non-premium user
-            _customerProfile.value = null
-            _isLoading.value = false
-        }
+        // No longer needed for mock implementation
     }
 
-    fun subscriptionPurchased(profile: AdaptyProfile?) {
-        _customerProfile.value = profile
+    fun mockPurchasePremium() {
+        _isPremium.value = true
     }
 
     fun addEntry(entryText: String) {

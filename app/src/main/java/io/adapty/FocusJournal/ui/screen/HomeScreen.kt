@@ -24,6 +24,7 @@ fun HomeScreen(
     val isLoading by profileManager.isLoading.collectAsStateWithLifecycle()
 
     var journalText by remember { mutableStateOf("") }
+    var showUpgradeDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -74,7 +75,7 @@ fun HomeScreen(
                 if (isPremium) {
                     onNavigateToHistory()
                 } else {
-                    onShowPaywall()
+                    showUpgradeDialog = true
                 }
             },
             modifier = Modifier.fillMaxWidth(),
@@ -105,5 +106,17 @@ fun HomeScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
         }
+    }
+
+    // Show upgrade dialog when needed
+    if (showUpgradeDialog) {
+        UpgradeDialog(
+            profileManager = profileManager,
+            onDismiss = { showUpgradeDialog = false },
+            onPurchaseSuccess = { 
+                showUpgradeDialog = false
+                onNavigateToHistory()
+            }
+        )
     }
 }
