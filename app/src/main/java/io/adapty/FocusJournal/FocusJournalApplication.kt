@@ -1,10 +1,10 @@
-package io.adapty.FocusJournal
+package io.adapty.focusjournal
 
 import android.app.Application
 import androidx.room.Room
-import io.adapty.FocusJournal.data.database.FocusJournalDatabase
-import io.adapty.FocusJournal.data.repository.JournalRepository
-import io.adapty.FocusJournal.viewmodel.ProfileManager
+import io.adapty.focusjournal.data.database.FocusJournalDatabase
+import io.adapty.focusjournal.data.repository.JournalRepository
+import io.adapty.focusjournal.viewmodel.ProfileManager
 
 class FocusJournalApplication : Application() {
 

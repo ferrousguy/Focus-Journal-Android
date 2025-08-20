@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal.ui.theme
+package io.adapty.focusjournal.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

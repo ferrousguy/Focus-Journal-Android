@@ -1,9 +1,9 @@
-package io.adapty.FocusJournal.viewmodel
+package io.adapty.focusjournal.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.adapty.FocusJournal.data.model.JournalEntry
-import io.adapty.FocusJournal.data.repository.JournalRepository
+import io.adapty.focusjournal.data.model.JournalEntry
+import io.adapty.focusjournal.data.repository.JournalRepository
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock

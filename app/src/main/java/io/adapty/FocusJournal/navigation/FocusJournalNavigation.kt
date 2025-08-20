@@ -1,12 +1,12 @@
-package io.adapty.FocusJournal.navigation
+package io.adapty.focusjournal.navigation
 
 import androidx.compose.runtime.*
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import io.adapty.FocusJournal.ui.screen.*
-import io.adapty.FocusJournal.viewmodel.ProfileManager
+import io.adapty.focusjournal.ui.screen.*
+import io.adapty.focusjournal.viewmodel.ProfileManager
 
 sealed class Screen(val route: String) {
     object Home : Screen("home")

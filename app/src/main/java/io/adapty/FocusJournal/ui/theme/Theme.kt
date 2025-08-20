@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal.ui.theme
+package io.adapty.focusjournal.ui.theme
 
 import android.app.Activity
 import android.os.Build

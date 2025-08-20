@@ -1,7 +1,7 @@
-package io.adapty.FocusJournal.data.dao
+package io.adapty.focusjournal.data.dao
 
 import androidx.room.*
-import io.adapty.FocusJournal.data.model.JournalEntry
+import io.adapty.focusjournal.data.model.JournalEntry
 import kotlinx.coroutines.flow.Flow
 
 @Dao

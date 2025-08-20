@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal.ui.theme
+package io.adapty.focusjournal.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal.ui.screen
+package io.adapty.focusjournal.ui.screen
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -12,7 +12,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import io.adapty.FocusJournal.viewmodel.ProfileManager
+import io.adapty.focusjournal.viewmodel.ProfileManager
 
 @Composable
 fun UpgradeDialog(

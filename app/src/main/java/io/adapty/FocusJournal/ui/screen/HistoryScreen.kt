@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal.ui.screen
+package io.adapty.focusjournal.ui.screen
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -15,8 +15,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import io.adapty.FocusJournal.data.model.JournalEntry
-import io.adapty.FocusJournal.viewmodel.ProfileManager
+import io.adapty.focusjournal.data.model.JournalEntry
+import io.adapty.focusjournal.viewmodel.ProfileManager
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 

@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "io.adapty.FocusJournal"
+    namespace = "io.adapty.focusjournal"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.adapty.FocusJournal"
+        applicationId = "io.adapty.focusjournal"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

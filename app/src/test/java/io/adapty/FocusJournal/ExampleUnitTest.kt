@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal
+package io.adapty.focusjournal
 
 import org.junit.Test
 
