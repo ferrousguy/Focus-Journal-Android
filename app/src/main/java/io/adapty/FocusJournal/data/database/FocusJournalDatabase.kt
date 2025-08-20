@@ -1,8 +1,8 @@
-package io.adapty.FocusJournal.data.database
+package io.adapty.focusjournal.data.database
 
 import androidx.room.*
-import io.adapty.FocusJournal.data.dao.JournalEntryDao
-import io.adapty.FocusJournal.data.model.JournalEntry
+import io.adapty.focusjournal.data.dao.JournalEntryDao
+import io.adapty.focusjournal.data.model.JournalEntry
 
 @Database(
     entities = [JournalEntry::class],

@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal
+package io.adapty.focusjournal
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("io.adapty.FocusJournal", appContext.packageName)
+        assertEquals("io.adapty.focusjournal", appContext.packageName)
     }
 }

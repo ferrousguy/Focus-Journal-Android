@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal.utils
+package io.adapty.focusjournal.utils
 
 object AppConstants {
     object Adapty {

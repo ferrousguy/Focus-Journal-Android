@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal.data.database
+package io.adapty.focusjournal.data.database
 
 import androidx.room.TypeConverter
 import kotlinx.datetime.Instant

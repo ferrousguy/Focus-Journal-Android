@@ -1,4 +1,4 @@
-package io.adapty.FocusJournal.data.model
+package io.adapty.focusjournal.data.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

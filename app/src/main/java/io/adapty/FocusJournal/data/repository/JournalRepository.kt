@@ -1,7 +1,7 @@
-package io.adapty.FocusJournal.data.repository
+package io.adapty.focusjournal.data.repository
 
-import io.adapty.FocusJournal.data.dao.JournalEntryDao
-import io.adapty.FocusJournal.data.model.JournalEntry
+import io.adapty.focusjournal.data.dao.JournalEntryDao
+import io.adapty.focusjournal.data.model.JournalEntry
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
