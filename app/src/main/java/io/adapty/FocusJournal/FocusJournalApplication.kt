@@ -27,8 +27,4 @@ class FocusJournalApplication : Application() {
         ProfileManager(journalRepository)
     }
 
-    override fun onCreate() {
-        super.onCreate()
-
-    }
 }

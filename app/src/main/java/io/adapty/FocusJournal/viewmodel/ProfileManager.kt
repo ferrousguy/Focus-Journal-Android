@@ -6,7 +6,7 @@ import io.adapty.focusjournal.data.model.JournalEntry
 import io.adapty.focusjournal.data.repository.JournalRepository
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlinx.datetime.*
 class ProfileManager(
     private val journalRepository: JournalRepository
 ) : ViewModel() {
@@ -19,14 +19,6 @@ class ProfileManager(
 
     val entries: Flow<List<JournalEntry>> = journalRepository.getAllEntries()
 
-    init {
-        refreshProfile()
-    }
-
-    fun refreshProfile() {
-        // No longer needed for mock implementation
-    }
-
     fun mockPurchasePremium() {
         _isPremium.value = true
     }
@@ -36,7 +28,7 @@ class ProfileManager(
             viewModelScope.launch {
                 val entry = JournalEntry(
                     entry = entryText,
-                    date = Clock.System.now()
+                    date = Instant.fromEpochMilliseconds(System.currentTimeMillis())
                 )
                 journalRepository.addEntry(entry)
             }

@@ -6,11 +6,11 @@ import kotlinx.datetime.Instant
 class Converters {
     @TypeConverter
     fun fromInstant(instant: Instant?): Long? {
-        return instant?.epochSeconds
+        return instant?.toEpochMilliseconds()
     }
 
     @TypeConverter
-    fun toInstant(epochSeconds: Long?): Instant? {
-        return epochSeconds?.let { Instant.fromEpochSeconds(it) }
+    fun toInstant(epochMilliseconds: Long?): Instant? {
+        return epochMilliseconds?.let { Instant.fromEpochMilliseconds(it) }
     }
 }
