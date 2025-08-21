@@ -6,7 +6,6 @@ import io.adapty.focusjournal.data.model.JournalEntry
 import io.adapty.focusjournal.data.repository.JournalRepository
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import kotlinx.datetime.*
 class ProfileManager(
     private val journalRepository: JournalRepository
 ) : ViewModel() {
@@ -28,7 +27,7 @@ class ProfileManager(
             viewModelScope.launch {
                 val entry = JournalEntry(
                     entry = entryText,
-                    date = Instant.fromEpochMilliseconds(System.currentTimeMillis())
+                    date = kotlin.time.Instant.fromEpochMilliseconds(System.currentTimeMillis())
                 )
                 journalRepository.addEntry(entry)
             }
