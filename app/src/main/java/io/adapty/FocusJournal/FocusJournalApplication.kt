@@ -3,6 +3,8 @@ package io.adapty.focusjournal
 import android.app.Application
 import androidx.room.Room
 import com.adapty.Adapty
+import com.adapty.models.AdaptyConfig
+import com.adapty.models.AdaptyConfig.Builder
 import io.adapty.focusjournal.data.database.FocusJournalDatabase
 import io.adapty.focusjournal.data.repository.JournalRepository
 import io.adapty.focusjournal.utils.AppConstants
@@ -33,9 +35,7 @@ class FocusJournalApplication : Application() {
         super.onCreate()
 
         // Initialize Adapty SDK
-        Adapty.activate(this, AppConstants.Adapty.API_KEY)
-        
-        // Initialize Adapty UI (if using AdaptyUI)
-        // AdaptyUI.activate(this) // Will be enabled when paywall is configured
+        Adapty.activate(
+            this, Builder(AppConstants.Adapty.API_KEY).build())
     }
 }

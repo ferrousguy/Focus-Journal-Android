@@ -55,10 +55,9 @@ dependencies {
     implementation(libs.androidx.material3)
     
     // Adapty SDK
-    implementation(platform("io.adapty:adapty-bom:3.10.0"))
-    implementation("io.adapty:android-sdk")
-    implementation("io.adapty:android-ui")
-    
+    implementation(platform(libs.adapty.bom))
+    implementation(libs.adapty.android.sdk)
+
     // Navigation
     implementation(libs.androidx.navigation.compose)
     

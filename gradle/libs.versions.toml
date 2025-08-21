@@ -17,7 +17,6 @@ roomKtx = "2.7.2"
 roomCompiler = "2.7.2"
 
 [libraries]
-adapty-android-ui = { module = "io.adapty:android-ui" }
 adapty-android-sdk = { module = "io.adapty:android-sdk" }
 adapty-bom = { module = "io.adapty:adapty-bom", version.ref = "adaptyBom" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
