@@ -2,13 +2,14 @@ package io.adapty.focusjournal.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adapty.Adapty
 import com.adapty.models.AdaptyProfile
+import com.adapty.utils.AdaptyResult
 import io.adapty.focusjournal.data.model.JournalEntry
 import io.adapty.focusjournal.data.repository.JournalRepository
 import io.adapty.focusjournal.utils.AppConstants
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import kotlinx.datetime.*
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -42,9 +43,17 @@ class ProfileManager @Inject constructor(
     fun refreshProfile() {
         viewModelScope.launch {
             _isLoading.value = true
-            // TODO: Implement with correct Adapty API
-            // For now, assume non-premium user
-            _customerProfile.value = null
+            Adapty.getProfile { result ->
+                when (result) {
+                    is AdaptyResult.Success -> {
+                        val profile = result.value
+                        _customerProfile.value = profile
+                    }
+                    is AdaptyResult.Error -> {
+                        _customerProfile.value = null
+                    }
+                }
+            }
             _isLoading.value = false
         }
     }
@@ -58,7 +67,7 @@ class ProfileManager @Inject constructor(
             viewModelScope.launch {
                 val entry = JournalEntry(
                     entry = entryText,
-                    date = Instant.fromEpochMilliseconds(System.currentTimeMillis())
+                    date = kotlin.time.Instant.fromEpochMilliseconds(System.currentTimeMillis())
                 )
                 journalRepository.addEntry(entry)
             }
