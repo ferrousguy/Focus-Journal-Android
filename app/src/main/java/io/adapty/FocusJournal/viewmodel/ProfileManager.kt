@@ -58,7 +58,7 @@ class ProfileManager @Inject constructor(
         }
     }
 
-    fun subscriptionPurchased(profile: AdaptyProfile?) {
+    fun subscriptionPurchased(profile: AdaptyProfile) {
         _customerProfile.value = profile
     }
 
