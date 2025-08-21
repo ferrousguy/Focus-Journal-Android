@@ -8,7 +8,7 @@ import io.adapty.focusjournal.data.repository.JournalRepository
 import io.adapty.focusjournal.utils.AppConstants
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import kotlinx.datetime.Clock
+import kotlinx.datetime.*
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -58,7 +58,7 @@ class ProfileManager @Inject constructor(
             viewModelScope.launch {
                 val entry = JournalEntry(
                     entry = entryText,
-                    date = Clock.System.now()
+                    date = Instant.fromEpochMilliseconds(System.currentTimeMillis())
                 )
                 journalRepository.addEntry(entry)
             }
