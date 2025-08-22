@@ -30,9 +30,6 @@ fun FocusJournalNavigation(
                 profileManager = profileManager,
                 onNavigateToHistory = {
                     navController.navigate(Screen.History.route)
-                },
-                onShowPaywall = {
-                    // No longer used - dialog is shown in HomeScreen
                 }
             )
         }
@@ -45,6 +42,5 @@ fun FocusJournalNavigation(
                 }
             )
         }
-
     }
 }

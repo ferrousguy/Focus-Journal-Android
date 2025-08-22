@@ -17,8 +17,7 @@ import io.adapty.focusjournal.viewmodel.ProfileManager
 @Composable
 fun HomeScreen(
     profileManager: ProfileManager,
-    onNavigateToHistory: () -> Unit,
-    onShowPaywall: () -> Unit
+    onNavigateToHistory: () -> Unit
 ) {
     val isPremium by profileManager.isPremium.collectAsStateWithLifecycle()
     val isLoading by profileManager.isLoading.collectAsStateWithLifecycle()
