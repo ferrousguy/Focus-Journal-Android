@@ -55,6 +55,7 @@ fun FocusJournalNavigation(
                 },
                 onPurchaseSuccess = {
                     navController.popBackStack()
+                    navController.navigate("history")
                 }
             )
         }

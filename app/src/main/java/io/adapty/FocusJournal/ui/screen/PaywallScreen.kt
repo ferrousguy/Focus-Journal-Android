@@ -15,6 +15,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import android.app.Activity
+import com.adapty.Adapty
+import com.adapty.models.AdaptyPaywall
+import com.adapty.models.AdaptyPaywallProduct
+import com.adapty.models.AdaptyPurchaseParameters
+import com.adapty.models.AdaptyPurchaseResult
+import com.adapty.utils.AdaptyResult
+import io.adapty.focusjournal.utils.AppConstants
 import io.adapty.focusjournal.viewmodel.ProfileManager
 import kotlinx.coroutines.launch
 
@@ -25,9 +34,41 @@ fun PaywallScreen(
     onDismiss: () -> Unit,
     onPurchaseSuccess: () -> Unit
 ) {
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var products by remember { mutableStateOf<List<AdaptyPaywallProduct>>(emptyList()) }
+    var isLoadingPaywall by remember { mutableStateOf(true) }
+
+    // Fetch paywall and products on component load
+    LaunchedEffect(Unit) {
+        Adapty.getPaywall(AppConstants.Adapty.PLACEMENT_ID, locale = "en") { result ->
+            when (result) {
+                is AdaptyResult.Success -> {
+                    val fetchedPaywall = result.value
+
+                    // Fetch products for this paywall
+                    Adapty.getPaywallProducts(fetchedPaywall) { productsResult ->
+                        when (productsResult) {
+                            is AdaptyResult.Success -> {
+                                products = productsResult.value
+                                isLoadingPaywall = false
+                            }
+                            is AdaptyResult.Error -> {
+                                errorMessage = "Failed to load products: ${productsResult.error.message}"
+                                isLoadingPaywall = false
+                            }
+                        }
+                    }
+                }
+                is AdaptyResult.Error -> {
+                    errorMessage = "Failed to load paywall: ${result.error.message}"
+                    isLoadingPaywall = false
+                }
+            }
+        }
+    }
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -85,37 +126,74 @@ fun PaywallScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Purchase Button (Placeholder for now)
-            Button(
-                onClick = {
-                    // TODO: Implement actual purchase logic with correct API
-                    scope.launch {
-                        isLoading = true
-                        errorMessage = null
-                        
-                        // Simulate purchase for now
-                        kotlinx.coroutines.delay(2000)
-                        
-                        // For demo purposes, simulate successful purchase
-                        // In real implementation, call Adapty purchase APIs
-                        onPurchaseSuccess()
-                        isLoading = false
-                    }
-                },
-                enabled = !isLoading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-            ) {
-                if (isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 2.dp,
-                        color = MaterialTheme.colorScheme.onPrimary
-                    )
-                } else {
-                    Text("Start Premium", fontSize = 16.sp)
+            // Products Section
+            if (isLoadingPaywall) {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
                 }
+            } else if (products.isNotEmpty()) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    products.forEach { product ->
+                        ProductButton(
+                            product = product,
+                            isLoading = isLoading,
+                            onClick = {
+                                scope.launch {
+                                    isLoading = true
+                                    errorMessage = null
+
+                                    try {
+                                        val activity = context as Activity
+                                        val params = AdaptyPurchaseParameters.Builder().build()
+                                        Adapty.makePurchase(activity, product, params) { result ->
+                                            scope.launch {
+                                                when (result) {
+                                                    is AdaptyResult.Success -> {
+                                                        when (val purchaseResult = result.value) {
+                                                            is AdaptyPurchaseResult.Success -> {
+                                                                val profile = purchaseResult.profile
+                                                                // Notify ProfileManager of successful subscription
+                                                                profileManager.subscriptionPurchased(profile)
+                                                                // Navigate away from paywall
+                                                                onPurchaseSuccess()
+                                                            }
+                                                            is AdaptyPurchaseResult.UserCanceled -> {
+                                                                errorMessage = "Purchase was canceled"
+                                                            }
+                                                            is AdaptyPurchaseResult.Pending -> {
+                                                                errorMessage = "Purchase is pending"
+                                                            }
+                                                        }
+                                                    }
+                                                    is AdaptyResult.Error -> {
+                                                        errorMessage = "Purchase failed: ${result.error.message}"
+                                                    }
+                                                }
+                                                isLoading = false
+                                            }
+                                        }
+                                    } catch (e: Exception) {
+                                        errorMessage = "Purchase failed: ${e.message}"
+                                        isLoading = false
+                                    }
+                                }
+                            }
+                        )
+                    }
+                }
+            } else {
+                Text(
+                    text = "No products available",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
 
             // Restore Button (Placeholder)
@@ -195,6 +273,55 @@ fun FeatureItem(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+@Composable
+fun ProductButton(
+    product: AdaptyPaywallProduct,
+    isLoading: Boolean,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    ) {
+        Button(
+            onClick = onClick,
+            enabled = !isLoading,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+                .height(56.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary
+            )
+        ) {
+            if (isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(24.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary
+                )
+            } else {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = product.localizedTitle ?: product.vendorProductId,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    product.price?.localizedString?.let { price ->
+                        Text(
+                            text = price,
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
+                        )
+                    }
+                }
+            }
         }
     }
 }
